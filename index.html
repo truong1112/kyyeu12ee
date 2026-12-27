@@ -436,7 +436,6 @@ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){S.
       if(/[?&]test\b/.test(location.search))return;
       var h=location.hash; if(!h||h==='#tao-link'||h.length<3)return;
       var ten=(document.querySelector('.who [data-n]')||{}).textContent||'';
-      var k='daGhi:'+h,now=Date.now(); try{ var u=Number(localStorage.getItem(k)||0); if(u&&now-u<30*60*1000)return; localStorage.setItem(k,String(now)); }catch(e){ try{ if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1'); }catch(e2){} }
       new Image().src=URL_GHI+'?ten='+encodeURIComponent(ten)+'&id='+encodeURIComponent(h.slice(1))+'&t='+Date.now();
     }catch(e){}
   },1500);
